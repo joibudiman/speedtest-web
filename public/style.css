@@ -1,0 +1,133 @@
+/* UI minimalis ala fast.com: satu angka besar, satu tombol GO, sisanya tersembunyi. */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #767676;
+  --line: #e6e6e6;
+  --accent: #e50914; /* merah Netflix, dipakai hemat: progres & hover */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Bar atas ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 26px;
+}
+.brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; }
+.brand span { color: var(--accent); }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.server-info { font-size: .82rem; color: var(--muted); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+  background: #fff; font-size: 1.05rem; cursor: pointer; color: var(--text);
+  display: flex; align-items: center; justify-content: center; transition: border-color .15s, transform .3s;
+}
+.icon-btn:hover { border-color: #999; }
+.icon-btn.open { transform: rotate(60deg); }
+
+/* ---------- Panel pengaturan (dropdown dari gear) ---------- */
+.settings-panel {
+  position: absolute; top: 64px; right: 22px; z-index: 10; width: 292px; max-width: calc(100vw - 32px);
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .13); padding: 18px;
+}
+.hidden { display: none !important; }
+.field { display: block; margin-bottom: 13px; }
+.field span { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+.field select {
+  width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--line);
+  background: #fff; color: var(--text); font-size: .92rem; cursor: pointer; outline: none;
+}
+.field select:focus { border-color: #999; }
+.hint { font-size: .79rem; color: var(--muted); line-height: 1.5; min-height: 1em; }
+
+/* ---------- Panggung utama ---------- */
+.stage {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px 20px 40px; text-align: center;
+}
+.phase-label {
+  font-size: .8rem; font-weight: 600; letter-spacing: 3.5px; color: var(--muted);
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.speed-row { display: flex; align-items: baseline; justify-content: center; gap: 14px; }
+#speedValue {
+  font-size: clamp(6.5rem, 22vw, 13rem);
+  font-weight: 800; line-height: 1; letter-spacing: -4px;
+  font-variant-numeric: tabular-nums;
+}
+.speed-unit { font-size: clamp(1.2rem, 3.5vw, 2rem); font-weight: 600; color: var(--muted); }
+.speed-sub { font-size: .95rem; color: var(--muted); margin-top: 10px; min-height: 1.4em; }
+
+.progress-track { width: min(440px, 85%); height: 3px; background: var(--line); border-radius: 99px; margin-top: 26px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .2s linear; }
+.progress-meta {
+  width: min(440px, 85%); display: flex; justify-content: space-between;
+  font-size: .78rem; color: var(--muted); margin-top: 8px; min-height: 1em;
+}
+
+/* Tombol GO: lingkaran outline, ala fast.com */
+.go-btn {
+  margin-top: 34px; width: 118px; height: 118px; border-radius: 50%;
+  border: 2px solid var(--text); background: transparent; color: var(--text);
+  font-size: 1.35rem; font-weight: 700; letter-spacing: 4px; text-indent: 4px;
+  cursor: pointer; transition: background .18s, color .18s, border-color .18s, transform .12s;
+}
+.go-btn:hover { background: var(--text); color: #fff; }
+.go-btn:active { transform: scale(.96); }
+.go-btn.is-running { border-color: var(--accent); color: var(--accent); font-size: 1.1rem; letter-spacing: 0; text-indent: 0; }
+.go-btn.is-running:hover { background: var(--accent); color: #fff; }
+
+.more-toggle {
+  margin-top: 30px; background: none; border: none; cursor: pointer;
+  font-size: .92rem; color: var(--text); font-weight: 600; padding: 6px 10px;
+  display: inline-flex; gap: 7px; align-items: center;
+}
+.more-toggle:hover { color: var(--accent); }
+.chev { display: inline-block; transition: transform .25s; font-size: .8rem; }
+.chev.open { transform: rotate(180deg); }
+
+/* ---------- Info lainnya ---------- */
+.details { width: min(680px, 100%); margin-top: 26px; border-top: 1px solid var(--line); padding-top: 26px; }
+.details-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 10px; }
+.detail-label { font-size: .72rem; font-weight: 700; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+.detail-value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.detail-value small { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.detail-value.small { font-size: 1.2rem; padding-top: 4px; }
+.detail-sub { font-size: .79rem; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.server-detail { font-size: .82rem; color: var(--muted); margin-top: 20px; }
+
+.detail-actions { display: flex; gap: 22px; justify-content: center; margin-top: 14px; }
+.text-btn {
+  background: none; border: none; cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--text); padding: 4px 2px;
+}
+.text-btn:hover:not(:disabled) { color: var(--accent); }
+.text-btn:disabled { opacity: .35; cursor: not-allowed; }
+.text-btn.danger { color: var(--accent); font-size: .8rem; }
+
+/* ---------- Riwayat ---------- */
+.history-block { margin-top: 26px; text-align: left; }
+.history-head { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; font-weight: 700; margin-bottom: 8px; }
+.history-table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.history-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.history-table td { padding: 7px 4px; border-bottom: 1px solid #f0f0f0; }
+
+footer { text-align: center; color: #a3a3a3; font-size: .78rem; padding: 18px 20px 24px; }
+footer code { background: #f3f3f3; padding: 1px 6px; border-radius: 5px; color: #555; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 640px) {
+  .server-info { display: none; }
+  .details-grid { grid-template-columns: 1fr 1fr; }
+  #speedValue { letter-spacing: -2px; }
+}

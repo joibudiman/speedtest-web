@@ -1,0 +1,14 @@
+# Konfigurasi Cloudflare Workers untuk Web Speedtest
+# Deploy:  npx wrangler login  (sekali saja)
+#          npx wrangler deploy
+# Hasil:   https://speedtest-web.<akun-kamu>.workers.dev
+name = "speedtest-web"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Worker jalan lebih dulu untuk semua request: /api/* ditangani worker.js,
+# selain itu diteruskan ke static assets lewat env.ASSETS.fetch().
+run_worker_first = true
